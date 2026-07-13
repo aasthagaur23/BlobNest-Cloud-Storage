@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BlobNest Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <div class="sidebar">
+
+        <h2>BlobNest</h2>
+
+        <ul>
+            <li>Dashboard</li>
+            <li>Files</li>
+            <li>Favorites</li>
+            <li>Trash</li>
+            <li>Settings</li>
+        </ul>
+
+    </div>
+
+
+    <div class="main">
+
+        <div class="topbar">
+
+            <input type="text" id="searchInput" placeholder="Search by file name...">
+
+            <div class="profile">
+                Admin
+            </div>
+
+        </div>
+
+        <h1>Welcome to BlobNest</h1>
+
+        <button id="logoutBtn">Logout</button>
+
+        <p>Manage and organize your cloud files from one place.</p>
+
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Files</h3>
+                <h2 id="totalFiles">4</h2>
+            </div>
+
+            <div class="card">
+                <h3>Storage Used</h3>
+                <h2 id="storageUsed">35 MB</h2>
+            </div>
+
+            <div class="card">
+                <h3>Favorites</h3>
+                <h2>0</h2>
+            </div>
+
+        </div>
+
+
+        <h2>Recent Files</h2>
+
+        <div class="actions">
+
+            <button id="uploadBtn">Upload File</button>
+
+            <input type="file" id="fileInput" hidden>
+
+        </div>
+
+
+        <table id="fileTable">
+
+            <tr>
+                <th>Name</th>
+                <th>Size</th>
+                <th>Type</th>
+                <th>Uploaded On</th>
+                <th>Action</th>
+            </tr>
+
+            <tr>
+                <td>Internship_Report.pdf</td>
+                <td>2 MB</td>
+                <td>PDF</td>
+                <td>09/07/2026</td>
+                <td>
+                    <button onclick="deleteFile(this)">Delete</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Azure_Notes.pdf</td>
+                <td>20 MB</td>
+                <td>PDF</td>
+                <td>09/07/2026</td>
+                <td>
+                    <button onclick="deleteFile(this)">Delete</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>BlobNest_Project.pptx</td>
+                <td>8 MB</td>
+                <td>PPTX</td>
+                <td>09/07/2026</td>
+                <td>
+                    <button onclick="deleteFile(this)">Delete</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Cloud_Basics.docx</td>
+                <td>5 MB</td>
+                <td>DOCX</td>
+                <td>09/07/2026</td>
+                <td>
+                    <button onclick="deleteFile(this)">Delete</button>
+                </td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@azure/storage-blob@12.27.0/browser/azure-storage-blob.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
