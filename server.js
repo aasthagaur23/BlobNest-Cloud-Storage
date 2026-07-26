@@ -23,42 +23,67 @@ const containerClient = blobServiceClient.getContainerClient(
   process.env.CONTAINER_NAME
 );
 
+
+// Upload File Route
 app.post("/upload", upload.single("file"), async (req, res) => {
+
   try {
-    console.log("Upload request received");
 
     if (!req.file) {
       return res.status(400).json({
-        error: "No file selected",
+        success: false,
+        message: "No file selected"
       });
     }
 
-    console.log("Uploading file:", req.file.originalname);
-    console.log("Container:", containerClient.containerName);
 
-    const blockBlobClient = containerClient.getBlockBlobClient(
-      req.file.originalname
-    );
+    const blobName = Date.now() + "-" + req.file.originalname;
 
-    await blockBlobClient.uploadData(req.file.buffer);
-console.log("Blob URL:", blockBlobClient.url);
-    console.log("Upload completed successfully!");
+    const blockBlobClient = containerClient.getBlockBlobClient(blobName);
+
+
+    await blockBlobClient.uploadData(req.file.buffer, {
+      blobHTTPHeaders: {
+        blobContentType: req.file.mimetype
+      }
+    });
+
+
+    console.log("File uploaded:", blobName);
+
 
     res.status(200).json({
       success: true,
       message: "File uploaded successfully",
+      url: blockBlobClient.url
     });
-  } catch (err) {
-    console.error("Upload Error:", err);
+
+
+  } catch (error) {
+
+    console.log("UPLOAD ERROR:", error.message);
 
     res.status(500).json({
       success: false,
-      error: err.message,
+      message: "Upload failed",
+      error: error.message
     });
+
   }
+
 });
 
-app.listen(process.env.PORT || 3000, () => {
-  console.log(`Server running on port ${process.env.PORT || 3000}`);
+
+// Test Route
+app.get("/", (req,res)=>{
+  res.send("BlobNest Server Running");
 });
+
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, ()=>{
+  console.log(`Server running on port ${PORT}`);
+});
+
 
